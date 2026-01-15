@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Destination Form</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-add">💾 Save</button>
+    <a href="{% url 'destination_list' %}" class="btn btn-back">⬅ Back</a>
+</form>
+
+{% endblock %}

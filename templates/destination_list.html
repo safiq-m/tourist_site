@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>All Tourist Destinations</h2>
+
+<a href="{% url 'destination_add' %}" class="btn btn-add">➕ Add Destination</a>
+
+<hr>
+
+{% for d in destinations %}
+    <h3>{{ d.place_name }}</h3>
+
+    <img src="{{ d.image.url }}" width="250">
+
+    <p><b>Weather:</b> {{ d.weather }}</p>
+    <p><b>Location:</b> {{ d.state }}, {{ d.district }}</p>
+
+    <p>
+        <a href="{{ d.google_map_link }}" target="_blank">📍 View on Google Maps</a>
+    </p>
+
+    <p>{{ d.description }}</p>
+
+    <a href="{% url 'destination_edit' d.id %}" class="btn btn-edit">✏ Edit</a>
+    <a href="{% url 'destination_delete' d.id %}" class="btn btn-delete">🗑 Delete</a>
+
+    <hr>
+{% empty %}
+    <p>No destinations added yet.</p>
+{% endfor %}
+
+{% endblock %}
